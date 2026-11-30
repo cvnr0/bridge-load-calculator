@@ -1,0 +1,74 @@
+import classes
+
+print("Bridge Load Calculator")
+
+# asks user to input a bridge material
+print("Select bridge material type:")
+print("1. Steel\n2. Concrete\n3. Wood")
+
+# input validation, raise error if input isn't an int from 1-3
+while True:
+    try:
+        material_type = int(input(""))
+        if not (material_type >= 1 and material_type <= 3):
+            raise ValueError
+    except ValueError:
+        print("Please enter a valid input (1-3)")
+        continue
+    break
+
+# asks user to input a support type
+print("Select support type:")
+print("1. Simple support\n2. Fixed support\n3. Cantilever")
+
+# input validation, same as above
+while True:
+    try:
+        support_type = int(input(""))
+        if not (support_type >= 1 and support_type <= 3):
+            raise ValueError
+    except ValueError:
+        print("Please enter a valid input (1-3)")
+        continue
+    break
+
+# asks user to input a beam length
+print("Enter a beam length (m): ", end="")
+
+# input validation, raise error if input not a float greater than 0
+while True:
+    try:
+        beam_length = float(input(""))
+        if not beam_length > 0:
+            raise ValueError
+    except ValueError:
+        print("Enter a valid length value")
+        continue
+    break
+
+# asks user to enter a point load on the bridge
+print("Enter a point load (g): ", end="")
+
+# input validation, raise error if input not float > 0
+while True:
+    try:
+        load = float(input(""))
+        if not load > 0:
+                raise ValueError
+    except ValueError:
+        print("Enter a valid load value")
+        continue
+    break
+
+# create a bridge object with these user specified values
+user_bridge = classes.Bridge(material_type, support_type, beam_length, load)
+
+
+
+
+
+
+    
+
+
+
