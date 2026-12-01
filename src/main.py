@@ -74,8 +74,8 @@ while True:
         continue
     break
 
-# asks user to enter a point load on the bridge
-print("Enter a load (g): ", end="")
+# asks user to enter a uniform load on the bridge
+print("Enter a uniform load (kg): ", end="")
 
 # input validation, raise error if input not float > 0
 while True:
@@ -89,16 +89,16 @@ while True:
     break
 
 # create a bridge object with these user specified values
-user_bridge = classes.Bridge(material_type, support_type, beam_length, load)
+user_bridge = classes.Bridge(material_type, support_type, beam_length, beam_width, beam_height, load)
 
 # formatted output
-print(f"Stress: {user_bridge.calculate_stress}")
-print(f"Deflection: {user_bridge.calculate_deflection}")
-print(f"Safety factor: {user_bridge.calculate_safety_factor}")
+print(f"Stress: {user_bridge.calculate_stress()}")
+print(f"Deflection: {user_bridge.calculate_deflection()}")
+print(f"Safety factor: {user_bridge.calculate_safety_factor()}")
 
-if user_bridge.calculate_safety_factor <= 1.0:
+if user_bridge.calculate_safety_factor() <= 1.0:
     print("\nYour bridge is very unsafe")
-elif user_bridge.calculate_safety_factor > 1.0 and user_bridge.calculate_safety_factor < 1.75:
+elif user_bridge.calculate_safety_factor() > 1.0 and user_bridge.calculate_safety_factor() < 1.75:
     print("\nYour bridge is moderately safe")
 else:
     print("\nYour bridge is safe")
