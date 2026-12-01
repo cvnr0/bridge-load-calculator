@@ -46,8 +46,36 @@ while True:
         continue
     break
 
+# asks user to input a beam width
+print("Enter a beam width (m): ", end="")
+
+# input validation, raise error if input not a float greater than 0
+while True:
+    try:
+        beam_width = float(input(""))
+        if not beam_width > 0:
+            raise ValueError
+    except ValueError:
+        print("Enter a valid width value")
+        continue
+    break
+
+# asks user to input a beam height
+print("Enter a beam height (m): ", end="")
+
+# input validation, raise error if input not a float greater than 0
+while True:
+    try:
+        beam_height = float(input(""))
+        if not beam_height > 0:
+            raise ValueError
+    except ValueError:
+        print("Enter a valid height value")
+        continue
+    break
+
 # asks user to enter a point load on the bridge
-print("Enter a point load (g): ", end="")
+print("Enter a load (g): ", end="")
 
 # input validation, raise error if input not float > 0
 while True:
@@ -63,12 +91,8 @@ while True:
 # create a bridge object with these user specified values
 user_bridge = classes.Bridge(material_type, support_type, beam_length, load)
 
-
-
-
-
-
-    
-
+# formatted output
+print(f"Stress: {user_bridge.calculate_stress}")
+print(f"Deflection: {user_bridge.calculate_deflection}")
 
 
