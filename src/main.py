@@ -94,5 +94,13 @@ user_bridge = classes.Bridge(material_type, support_type, beam_length, load)
 # formatted output
 print(f"Stress: {user_bridge.calculate_stress}")
 print(f"Deflection: {user_bridge.calculate_deflection}")
+print(f"Safety factor: {user_bridge.calculate_safety_factor}")
+
+if user_bridge.calculate_safety_factor <= 1.0:
+    print("\nYour bridge is very unsafe")
+elif user_bridge.calculate_safety_factor > 1.0 and user_bridge.calculate_safety_factor < 1.75:
+    print("\nYour bridge is moderately safe")
+else:
+    print("\nYour bridge is safe")
 
 
