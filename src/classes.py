@@ -13,7 +13,7 @@ class Bridge:
 
         # necessary values for calculations
         self.c = self.height/2
-        self.I = (self.width*(self.height*self.height*self.height))/12
+        self.I = (self.width*(self.height**3))/12
 
         # Young's Modulus
         self.E_steel = int(200)
@@ -31,11 +31,11 @@ class Bridge:
 
     def calculate_bending_moment(self):
         if self.material == 1:
-            return (self.calculate_uniform_load*(self.length*self.length))/8
+            return (self.calculate_uniform_load*(self.length**2))/8
         elif self.material == 2:
-            return (self.calculate_uniform_load*(self.length*self.length))/12
+            return (self.calculate_uniform_load*(self.length**2))/12
         else:
-            return (self.calculate_uniform_load*(self.length*self.length))/2
+            return (self.calculate_uniform_load*(self.length**2))/2
 
     def calculate_stress(self):
         return (self.calculate_bending_moment*self.c)/self.I
