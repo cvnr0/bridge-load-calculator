@@ -96,6 +96,7 @@ print(f"Stress: {user_bridge.calculate_stress()/1e6:.2f} MPa")
 print(f"Deflection: {user_bridge.calculate_deflection()*1000:.2f} mm")
 print(f"Safety factor: {user_bridge.calculate_safety_factor():.2f}")
 
+# classify bridge by safety factor
 if user_bridge.calculate_safety_factor() <= 1.0:
     print("\nYour bridge is very unsafe")
 elif user_bridge.calculate_safety_factor() > 1.0 and user_bridge.calculate_safety_factor() < 1.75:

@@ -25,10 +25,11 @@ class Bridge:
         self.ys_concrete = 30e6
         self.ys_wood = 40e6
 
-
+    # convert uniform load from kg to N/m
     def calculate_uniform_load(self):
         return (self.load*self.gravity)/self.length
 
+    # calculate maximum bending moment using formula that corresponds to bridge support type
     def calculate_bending_moment(self):
         if self.support_type == 1:
             return (self.calculate_uniform_load()*(self.length**2))/8
@@ -37,9 +38,11 @@ class Bridge:
         else:
             return (self.calculate_uniform_load()*(self.length**2))/2
 
+    # using calculated bending moment, calculate bridge stress
     def calculate_stress(self):
         return (self.calculate_bending_moment()*self.c)/self.I
 
+    # calculate deflection based on support type and material
     def calculate_deflection(self):
         if self.support_type == 1:
             if self.material == 1:
@@ -63,6 +66,7 @@ class Bridge:
             else:
                 return (self.calculate_uniform_load()*(self.length**4))/(8*self.E_wood*self.I)
 
+    # calculate safety factor by dividing Young's Modulus (decided by material) by stress
     def calculate_safety_factor(self):
         if self.material == 1:
             return self.ys_steel/self.calculate_stress()
