@@ -92,16 +92,15 @@ while True:
 user_bridge = classes.Bridge(material_type, support_type, beam_length, beam_width, beam_height, load)
 
 # formatted output
-print(f"Stress: {user_bridge.calculate_stress()/1e6:.2f} MPa")
+print(f"Material type: {material_type}")
+print(f"Support type: {support_type}")
+print(f"Beam dimensions: {beam_length}m x {beam_width}m x {beam_height}m")
+print(f"Load: {load}")
+
+print(f"\nStress: {user_bridge.calculate_stress()/1e6:.2f} MPa")
 print(f"Deflection: {user_bridge.calculate_deflection()*1000:.2f} mm")
 print(f"Safety factor: {user_bridge.calculate_safety_factor():.2f}")
 
-# classify bridge by safety factor
-if user_bridge.calculate_safety_factor() <= 1.0:
-    print("\nYour bridge is very unsafe")
-elif user_bridge.calculate_safety_factor() > 1.0 and user_bridge.calculate_safety_factor() < 1.75:
-    print("\nYour bridge is moderately safe")
-else:
-    print("\nYour bridge is safe")
+
 
 
